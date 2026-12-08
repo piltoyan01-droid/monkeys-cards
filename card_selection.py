@@ -68,7 +68,7 @@ def advance_selection(state: Selection, cards: tuple[str, ...], action: str,
     }:
         return Selection()
 
-    if action == "change_claim" and state.phase == Phase.REVIEW:
+    if action == "change_claim" and state.phase in {Phase.DECLARE, Phase.REVIEW}:
         return replace(state, phase=Phase.INTENT, declared_index=None, intent=None)
 
     if action == "cancel" and state.phase in {
